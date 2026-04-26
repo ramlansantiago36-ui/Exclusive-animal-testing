@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属宠物测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .question p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+        .option {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .result h2 {
+            color: #333;
+        }
+        .result p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>专属宠物测试</h1>
+        <div id="test">
+            <div class="question">
+                <p>1. 当你遇到困难时，你会怎么做？</p>
+                <div class="options">
+                    <div class="option" data-score="1">直接面对，勇敢解决</div>
+                    <div class="option" data-score="2">思考后再行动</div>
+                    <div class="option" data-score="3">寻求他人帮助</div>
+                    <div class="option" data-score="4">避免冲突，绕道而行</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. 你更喜欢哪种社交方式？</p>
+                <div class="options">
+                    <div class="option" data-score="1">热闹的聚会</div>
+                    <div class="option" data-score="2">小范围的朋友聚会</div>
+                    <div class="option" data-score="3">一对一的深度交流</div>
+                    <div class="option" data-score="4">独处</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. 你对未来的态度是？</p>
+                <div class="options">
+                    <div class="option" data-score="1">充满期待，积极规划</div>
+                    <div class="option" data-score="2">走一步看一步</div>
+                    <div class="option" data-score="3">谨慎保守</div>
+                    <div class="option" data-score="4">顺其自然</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>4. 你的学习风格是？</p>
+                <div class="options">
+                    <div class="option" data-score="1">实践中学习</div>
+                    <div class="option" data-score="2">通过观察学习</div>
+                    <div class="option" data-score="3">系统学习理论</div>
+                    <div class="option" data-score="4">通过讨论学习</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>5. 你如何处理压力？</p>
+                <div class="options">
+                    <div class="option" data-score="1">运动或活动</div>
+                    <div class="option" data-score="2">冥想或放松</div>
+                    <div class="option" data-score="3">与朋友倾诉</div>
+                    <div class="option" data-score="4">专注于其他事情</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>6. 你更喜欢哪种天气？</p>
+                <div class="options">
+                    <div class="option" data-score="1">阳光明媚</div>
+                    <div class="option" data-score="2">微风细雨</div>
+                    <div class="option" data-score="3">雪花飞舞</div>
+                    <div class="option" data-score="4">阴天凉爽</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>7. 你在团队中通常扮演什么角色？</p>
+                <div class="options">
+                    <div class="option" data-score="1">领导者</div>
+                    <div class="option" data-score="2">执行者</div>
+                    <div class="option" data-score="3">创意提供者</div>
+                    <div class="option" data-score="4">协调者</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>8. 你喜欢哪种类型的电影？</p>
+                <div class="options">
+                    <div class="option" data-score="1">动作片</div>
+                    <div class="option" data-score="2">喜剧片</div>
+                    <div class="option" data-score="3">科幻片</div>
+                    <div class="option" data-score="4">文艺片</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>9. 你如何度过周末？</p>
+                <div class="options">
+                    <div class="option" data-score="1">参加户外活动</div>
+                    <div class="option" data-score="2">与朋友聚会</div>
+                    <div class="option" data-score="3">在家休息</div>
+                    <div class="option" data-score="4">学习或工作</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>10. 你对冒险的态度是？</p>
+                <div class="options">
+                    <div class="option" data-score="1">非常喜欢，寻求刺激</div>
+                    <div class="option" data-score="2">偶尔尝试，保持平衡</div>
+                    <div class="option" data-score="3">谨慎对待，安全第一</div>
+                    <div class="option" data-score="4">不太喜欢， prefer稳定</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>11. 你喜欢哪种颜色？</p>
+                <div class="options">
+                    <div class="option" data-score="1">红色或橙色</div>
+                    <div class="option" data-score="2">蓝色或绿色</div>
+                    <div class="option" data-score="3">紫色或黑色</div>
+                    <div class="option" data-score="4">白色或灰色</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>12. 你如何看待规则？</p>
+                <div class="options">
+                    <div class="option" data-score="1">必要时可以打破</div>
+                    <div class="option" data-score="2">应该遵守但可以灵活</div>
+                    <div class="option" data-score="3">严格遵守，保持秩序</div>
+                    <div class="option" data-score="4">尽量避免涉及规则</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>13. 你喜欢哪种类型的音乐？</p>
+                <div class="options">
+                    <div class="option" data-score="1">摇滚或流行</div>
+                    <div class="option" data-score="2">爵士或蓝调</div>
+                    <div class="option" data-score="3">古典或轻音乐</div>
+                    <div class="option" data-score="4">电子或嘻哈</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>14. 你在决策时更依赖什么？</p>
+                <div class="options">
+                    <div class="option" data-score="1">直觉</div>
+                    <div class="option" data-score="2">经验</div>
+                    <div class="option" data-score="3">逻辑分析</div>
+                    <div class="option" data-score="4">他人建议</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>15. 你对宠物的看法是？</p>
+                <div class="options">
+                    <div class="option" data-score="1">最好是活跃的宠物</div>
+                    <div class="option" data-score="2">喜欢友好互动的宠物</div>
+                    <div class="option" data-score="3">偏好安静独立的宠物</div>
+                    <div class="option" data-score="4">只要可爱就行</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>16. 你如何处理冲突？</p>
+                <div class="options">
+                    <div class="option" data-score="1">直接面对，解决问题</div>
+                    <div class="option" data-score="2">寻求妥协，保持和谐</div>
+                    <div class="option" data-score="3">分析原因，理性处理</div>
+                    <div class="option" data-score="4">避免冲突，保持距离</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>17. 你喜欢哪种类型的食物？</p>
+                <div class="options">
+                    <div class="option" data-score="1">辛辣刺激</div>
+                    <div class="option" data-score="2">清淡健康</div>
+                    <div class="option" data-score="3">精致复杂</div>
+                    <div class="option" data-score="4">简单舒适</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>18. 你对时间的看法是？</p>
+                <div class="options">
+                    <div class="option" data-score="1">时间就是金钱，要高效利用</div>
+                    <div class="option" data-score="2">享受当下，不急于求成</div>
+                    <div class="option" data-score="3">有计划地安排时间</div>
+                    <div class="option" data-score="4">随遇而安，灵活调整</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>19. 你喜欢哪种类型的书籍？</p>
+                <div class="options">
+                    <div class="option" data-score="1">冒险小说</div>
+                    <div class="option" data-score="2">幽默故事</div>
+                    <div class="option" data-score="3">科学或哲学</div>
+                    <div class="option" data-score="4">言情或散文</div>
+                </div>
+            </div>
+            <div class="question">
+                <p>20. 你如何定义成功？</p>
+                <div class="options">
+                    <div class="option" data-score="1">实现目标，获得成就</div>
+                    <div class="option" data-score="2">拥有快乐，享受生活</div>
+                    <div class="option" data-score="3">知识丰富，智慧增长</div>
+                    <div class="option" data-score="4">家庭幸福，人际关系和谐</div>
+                </div>
+            </div>
+            <button id="submit">提交测试</button>
+        </div>
+        <div id="result" class="result" style="display: none;">
+            <h2>你的专属宠物是：<span id="animal"></span></h2>
+            <p id="description"></p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            const submitBtn = document.getElementById('submit');
+            const test = document.getElementById('test');
+            const result = document.getElementById('result');
+            const animalSpan = document.getElementById('animal');
+            const descriptionSpan = document.getElementById('description');
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.closest('.question');
+                    question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            submitBtn.addEventListener('click', function() {
+                let totalScore = 0;
+                let answered = true;
+                
+                document.querySelectorAll('.question').forEach(question => {
+                    const selected = question.querySelector('.option.selected');
+                    if (selected) {
+                        totalScore += parseInt(selected.dataset.score);
+                    } else {
+                        answered = false;
+                    }
+                });
+                
+                if (!answered) {
+                    alert('请回答所有问题');
+                    return;
+                }
+                
+                let animal, description;
+                
+                if (totalScore <= 25) {
+                    animal = '狮子';
+                    description = '你具有领导气质，勇敢自信，喜欢挑战，是天生的领导者。你的专属宠物是忠诚勇敢的德国牧羊犬。';
+                } else if (totalScore <= 40) {
+                    animal = '狗';
+                    description = '你忠诚可靠，热情友好，喜欢陪伴，是值得信赖的伙伴。你的专属宠物是活泼开朗的金毛犬。';
+                } else if (totalScore <= 55) {
+                    animal = '猫';
+                    description = '你独立优雅，聪明敏感，喜欢自由，是神秘而迷人的存在。你的专属宠物是高贵优雅的布偶猫。';
+                } else if (totalScore <= 70) {
+                    animal = '蛇';
+                    description = '你冷静理性，善于观察，独立思考，是深谋远虑的智者。你的专属宠物是神秘优雅的玉米蛇。';
+                } else {
+                    animal = '考拉';
+                    description = '你温和友善，善于倾听，注重和谐，是可靠的朋友。你的专属宠物是温顺可爱的兔子。';
+                }
+                
+                animalSpan.textContent = animal;
+                descriptionSpan.textContent = description;
+                test.style.display = 'none';
+                result.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
